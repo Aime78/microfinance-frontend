@@ -2,6 +2,10 @@
 
 This is a template for a new Vite project with React, TypeScript, and shadcn/ui.
 
+## Project docs
+
+- Frontend architecture: `docs/frontend-architecture.md`
+
 ## Adding components
 
 To add components to your app, run the following command:
