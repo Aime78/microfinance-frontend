@@ -1,9 +1,4 @@
-import { TrendingUp, TrendingDown } from "lucide-react"
-
-const surface = "bg-white dark:bg-[#131c2e]"
-const border = "border-gray-200 dark:border-white/5"
-const textPrimary = "text-gray-900 dark:text-white"
-const textMuted = "text-gray-400 dark:text-slate-500"
+import type { ReactNode, ElementType } from "react"
 
 type KpiCardProps = {
   label: string
@@ -11,8 +6,7 @@ type KpiCardProps = {
   sub: string
   trend: "up" | "down"
   trendValue: string
-  icon: React.ElementType
-  accent: string
+  icon: ReactNode | ElementType
 }
 
 export function KpiCard({
@@ -21,34 +15,39 @@ export function KpiCard({
   sub,
   trend,
   trendValue,
-  icon: Icon,
-  accent,
+  icon,
 }: KpiCardProps) {
-  return (
-    <div
-      className={`relative overflow-hidden rounded-2xl border ${border} ${surface} p-5 flex flex-col gap-3`}
-    >
-      <div className="flex items-start justify-between">
-        <div>
-          <p className={`text-xs font-medium uppercase tracking-wide ${textMuted}`}>{label}</p>
-          <p className={`mt-1 text-2xl font-bold ${textPrimary}`}>{value}</p>
-        </div>
-        <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${accent}`}>
-          <Icon size={18} className="text-white" />
-        </div>
+  const iconNode =
+    typeof icon === "function" ? (
+      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100">
+        {(() => {
+          const Icon = icon as ElementType
+          return <Icon size={16} className="text-gray-500" />
+        })()}
       </div>
+    ) : (
+      (icon as ReactNode)
+    )
+
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-5">
+      <div className="flex items-start justify-between">
+        <p className="text-sm font-medium text-gray-500">{label}</p>
+        {iconNode}
+      </div>
+      <p className="text-2xl font-bold text-gray-900">{value}</p>
       <div className="flex items-center gap-2">
+        <span className="text-xs text-gray-400">{sub}</span>
         <span
-          className={`flex items-center gap-0.5 text-xs font-semibold ${trend === "up" ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}`}
+          className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+            trend === "up"
+              ? "bg-blue-50 text-blue-600"
+              : "bg-red-50 text-red-500"
+          }`}
         >
-          {trend === "up" ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
           {trendValue}
         </span>
-        <span className={`text-xs ${textMuted}`}>{sub}</span>
       </div>
-      <div
-        className={`pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full opacity-10 ${accent}`}
-      />
     </div>
   )
 }

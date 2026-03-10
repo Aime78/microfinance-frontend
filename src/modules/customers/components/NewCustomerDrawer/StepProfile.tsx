@@ -16,8 +16,8 @@ export function StepProfile() {
             { value: "individual", label: "Individual", icon: User, desc: "Personal banking customer" },
             { value: "business", label: "Business", icon: Briefcase, desc: "Company or organisation" },
           ].map((opt) => (
-            <label key={opt.value} className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 border-blue-500 bg-blue-50 p-3.5 transition-all hover:border-blue-500 dark:border-blue-500/60 dark:bg-blue-600/10`}>
-              <opt.icon size={18} className="text-blue-600 dark:text-blue-400 shrink-0" />
+            <label key={opt.value} className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-gray-900 bg-gray-50 p-3.5 transition-all hover:border-gray-900 dark:border-white/30 dark:bg-white/5">
+              <opt.icon size={18} className="text-gray-700 dark:text-slate-300 shrink-0" />
               <div>
                 <p className={`text-xs font-semibold ${textSecondary}`}>{opt.label}</p>
                 <p className={`text-[11px] ${textMuted}`}>{opt.desc}</p>

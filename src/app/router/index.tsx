@@ -6,13 +6,13 @@ import CustomersPage from "@/modules/customers/pages/CustomersPage"
 
 function PlaceholderPage({ title }: { title: string }) {
   return (
-    <div className="flex flex-1 items-center justify-center rounded-2xl border border-gray-200 bg-white min-h-100 dark:border-white/5 dark:bg-[#131c2e]">
+    <div className="flex h-full items-center justify-center">
       <div className="text-center">
-        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-100 dark:bg-white/5">
-          <FileText size={28} className="text-gray-400 dark:text-slate-500" />
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-100">
+          <FileText size={28} className="text-gray-400" />
         </div>
-        <h3 className="text-base font-semibold text-gray-600 dark:text-slate-300">{title}</h3>
-        <p className="mt-1 text-sm text-gray-400 dark:text-slate-500">This module is coming soon.</p>
+        <h3 className="text-base font-semibold text-gray-600">{title}</h3>
+        <p className="mt-1 text-sm text-gray-400">This module is coming soon.</p>
       </div>
     </div>
   )
@@ -25,14 +25,17 @@ export const router = createBrowserRouter([
       { path: "/", element: <DashboardPage /> },
       { path: "/dashboard", element: <DashboardPage /> },
       { path: "/customers", element: <CustomersPage /> },
+      { path: "/payments", element: <PlaceholderPage title="Payments" /> },
+      { path: "/transactions", element: <PlaceholderPage title="Transactions" /> },
+      { path: "/invoices", element: <PlaceholderPage title="Invoices" /> },
+      { path: "/cards", element: <PlaceholderPage title="Cards" /> },
+      { path: "/saving-plans", element: <PlaceholderPage title="Saving Plans" /> },
+      { path: "/investments", element: <PlaceholderPage title="Investments" /> },
+      { path: "/inbox", element: <PlaceholderPage title="Inbox" /> },
+      { path: "/insights", element: <PlaceholderPage title="Insights" /> },
+      { path: "/settings", element: <PlaceholderPage title="Settings" /> },
       { path: "/accounts", element: <PlaceholderPage title="Accounts" /> },
       { path: "/loans", element: <PlaceholderPage title="Loans & Credit" /> },
-      { path: "/payments", element: <PlaceholderPage title="Payments & Transfers" /> },
-      { path: "/deposits", element: <PlaceholderPage title="Deposits" /> },
-      { path: "/treasury", element: <PlaceholderPage title="Treasury" /> },
-      { path: "/reports", element: <PlaceholderPage title="Reports & Analytics" /> },
-      { path: "/compliance", element: <PlaceholderPage title="Compliance" /> },
-      { path: "/settings", element: <PlaceholderPage title="Settings" /> },
     ],
   },
 ])

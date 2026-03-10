@@ -79,7 +79,7 @@ export function StepContact() {
               </div>
               <div className="relative ml-4 shrink-0">
                 <input type="checkbox" defaultChecked className="peer sr-only" />
-                <div className="h-5 w-9 rounded-full bg-gray-200 peer-checked:bg-blue-600 transition-colors dark:bg-white/15" />
+                <div className="h-5 w-9 rounded-full bg-gray-200 peer-checked:bg-gray-900 transition-colors dark:bg-white/15 dark:peer-checked:bg-white" />
                 <div className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-4" />
               </div>
             </label>

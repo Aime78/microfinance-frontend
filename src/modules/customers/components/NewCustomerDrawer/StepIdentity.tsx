@@ -68,12 +68,12 @@ export function StepIdentity() {
 
       <div>
         <h3 className={`text-xs font-semibold uppercase tracking-wide ${textMuted} mb-3`}>AML / Risk Screening</h3>
-        <div className={`rounded-xl border ${border} bg-blue-50 dark:bg-blue-500/5 p-4`}>
+        <div className={`rounded-xl border ${border} bg-gray-50 dark:bg-white/3 p-4`}>
           <div className="flex items-start gap-3">
-            <Shield size={16} className="mt-0.5 shrink-0 text-blue-600 dark:text-blue-400" />
+            <Shield size={16} className="mt-0.5 shrink-0 text-gray-500 dark:text-slate-400" />
             <div>
-              <p className={`text-xs font-medium text-blue-800 dark:text-blue-300`}>Automated screening will run on submission</p>
-              <p className={`text-[11px] mt-1 text-blue-700/70 dark:text-blue-400/70`}>
+              <p className={`text-xs font-medium text-gray-700 dark:text-slate-300`}>Automated screening will run on submission</p>
+              <p className={`text-[11px] mt-1 text-gray-500 dark:text-slate-500`}>
                 The system will automatically check against PEP lists, sanctions databases (OFAC, UN, EU), and internal blacklists upon saving.
               </p>
             </div>
@@ -89,7 +89,7 @@ export function StepIdentity() {
                 <p className={`text-xs font-medium ${textSecondary}`}>{flag.label}</p>
                 <p className={`text-[11px] ${textMuted}`}>{flag.sub}</p>
               </div>
-              <input type="checkbox" className="h-4 w-4 accent-blue-600 ml-4 shrink-0 cursor-pointer" />
+              <input type="checkbox" className="h-4 w-4 accent-gray-900 ml-4 shrink-0 cursor-pointer" />
             </label>
           ))}
         </div>

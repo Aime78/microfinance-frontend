@@ -1,32 +1,63 @@
-import { Building2, CreditCard, PiggyBank, BarChart3 } from "lucide-react"
+import { Building2, CreditCard, PiggyBank } from "lucide-react"
 import { KpiCard } from "../components/KpiCard"
-import { RecentTransactions } from "../components/RecentTransactions"
-import { SystemAlerts } from "../components/SystemAlerts"
-import { LoanPortfolioChart } from "../components/LoanPortfolioChart"
-import { QuickActions } from "../components/QuickActions"
+import { EarningChart } from "../components/EarningChart"
+import { TransactionHistory } from "../components/TransactionHistory"
+import { MyCardPanel } from "../components/MyCardPanel"
 
 export default function DashboardPage() {
   return (
-    <div className="flex flex-col gap-6">
-      {/* KPI Cards */}
-      <div className="grid grid-cols-4 gap-4">
-        <KpiCard label="Total Assets" value="RWF 4.82B" sub="vs last month" trend="up" trendValue="+3.4%" icon={Building2} accent="bg-blue-600" />
-        <KpiCard label="Active Loans" value="RWF 1.24B" sub="vs last month" trend="up" trendValue="+8.1%" icon={CreditCard} accent="bg-violet-600" />
-        <KpiCard label="Total Deposits" value="RWF 2.93B" sub="vs last month" trend="up" trendValue="+1.7%" icon={PiggyBank} accent="bg-emerald-600" />
-        <KpiCard label="NPL Ratio" value="2.38%" sub="vs last month" trend="down" trendValue="-0.12%" icon={BarChart3} accent="bg-amber-600" />
+    <div className="flex h-full">
+      {/* Main content */}
+      <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-5">
+        {/* KPI Cards */}
+        <div className="grid grid-cols-3 gap-4">
+          <KpiCard
+            label="Total Assets"
+            value="RWF 4.82B"
+            sub="Since Last Month"
+            trend="up"
+            trendValue="+ 3.4 %"
+            icon={
+              <div className="h-9 w-9 flex items-center justify-center rounded-full bg-orange-50">
+                <Building2 size={16} className="text-orange-400" />
+              </div>
+            }
+          />
+          <KpiCard
+            label="Loan Portfolio"
+            value="RWF 1.24B"
+            sub="Since Last Month"
+            trend="up"
+            trendValue="+ 8.1 %"
+            icon={
+              <div className="h-9 w-9 flex items-center justify-center rounded-full bg-blue-50">
+                <CreditCard size={16} className="text-blue-400" />
+              </div>
+            }
+          />
+          <KpiCard
+            label="Total Deposits"
+            value="RWF 2.93B"
+            sub="Since Last Month"
+            trend="up"
+            trendValue="+ 1.7 %"
+            icon={
+              <div className="h-9 w-9 flex items-center justify-center rounded-full bg-purple-50">
+                <PiggyBank size={16} className="text-purple-400" />
+              </div>
+            }
+          />
+        </div>
+
+        {/* Portfolio Chart */}
+        <EarningChart />
+
+        {/* Recent Transactions */}
+        <TransactionHistory />
       </div>
 
-      {/* Transactions + Alerts */}
-      <div className="grid grid-cols-3 gap-4">
-        <RecentTransactions />
-        <SystemAlerts />
-      </div>
-
-      {/* Loan Portfolio + Quick Actions */}
-      <div className="grid grid-cols-3 gap-4">
-        <LoanPortfolioChart />
-        <QuickActions />
-      </div>
+      {/* Right panel */}
+      <MyCardPanel />
     </div>
   )
 }

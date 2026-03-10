@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500",
+          "rounded-xl bg-gray-900 px-4 py-2 text-xs font-semibold text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100",
         secondary:
           "rounded-xl border border-gray-200 bg-white px-4 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50 dark:border-white/8 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10",
         icon: "flex h-8 w-8 items-center justify-center rounded-xl border border-gray-200 bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-gray-700 dark:border-white/8 dark:bg-white/5 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-slate-200",
