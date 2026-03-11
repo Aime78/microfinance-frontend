@@ -81,7 +81,7 @@ export function StepIdentity() {
         </div>
         <div className="mt-3 flex flex-col gap-2">
           {[
-            { label: "PEP (Politically Exposed Person)", sub: "Declare if the customer holds a public position" },
+            { label: "PEP (Politically Exposed Person)", sub: "Declare if the client holds a public position" },
             { label: "Third-party beneficiary", sub: "Account operated on behalf of another person" },
           ].map((flag) => (
             <label key={flag.label} className={`flex cursor-pointer items-center justify-between rounded-xl border ${border} p-3 hover:bg-gray-50 dark:hover:bg-white/3 transition-colors`}>

@@ -20,7 +20,7 @@ export function LoanPortfolioChart() {
           </p>
         </div>
         <span className="rounded-full border border-gray-200 bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 dark:border-white/10 dark:bg-white/8 dark:text-slate-400">
-          RWF 889M total
+          $889M total
         </span>
       </div>
       <div className="flex flex-col gap-4">

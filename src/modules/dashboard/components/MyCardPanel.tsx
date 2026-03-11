@@ -107,7 +107,7 @@ export function MyCardPanel() {
             <div className="mb-3 flex items-start justify-between">
               <div>
                 <p className="text-[10px] text-white/70">Branch</p>
-                <p className="text-sm font-semibold">Kigali HQ</p>
+                <p className="text-sm font-semibold">Goma HQ</p>
               </div>
               <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-medium">
                 BRN-001
@@ -118,7 +118,7 @@ export function MyCardPanel() {
                 <p className="mb-0.5 text-[10px] text-white/70">
                   Total Portfolio
                 </p>
-                <p className="text-base font-bold">RWF 1.24B</p>
+                <p className="text-base font-bold">$1.24B</p>
               </div>
               <div>
                 <p className="mb-0.5 text-[10px] text-white/70">
@@ -128,7 +128,7 @@ export function MyCardPanel() {
               </div>
               <div>
                 <p className="mb-0.5 text-[10px] text-white/70">Deposits</p>
-                <p className="text-sm font-semibold">RWF 2.93B</p>
+                <p className="text-sm font-semibold">$2.93B</p>
               </div>
               <div>
                 <p className="mb-0.5 text-[10px] text-white/70">NPL Ratio</p>
@@ -146,9 +146,9 @@ export function MyCardPanel() {
           <div className="flex justify-around">
             <QuickActionBtn
               icon={UserPlus}
-              label="New Customer"
+              label="New Client"
               color="bg-[#1976d2]"
-              path="/customers"
+              path="/clients"
             />
             <QuickActionBtn
               icon={CreditCard}
@@ -246,7 +246,7 @@ export function MyCardPanel() {
           <ActivityItem
             initials="MK"
             name="Marie Kalisa"
-            action="registered new customer"
+            action="registered new client"
             time="09:18 am"
             type="success"
           />

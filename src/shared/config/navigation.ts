@@ -21,16 +21,21 @@ export type NavItem = {
 }
 
 export const navItems: NavItem[] = [
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
   {
-    id: "customers",
-    label: "Customers",
+    id: "dashboard",
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    path: "/dashboard",
+  },
+  {
+    id: "clients",
+    label: "Clients",
     icon: Users,
-    path: "/customers",
+    path: "/clients",
     children: [
-      { id: "customers-all", label: "All Customers", path: "/customers" },
-      { id: "customers-new", label: "New Customer", path: "/customers" },
-      { id: "customers-kyc", label: "KYC Management", path: "/customers" },
+      { id: "clients-all", label: "All Clients", path: "/clients" },
+      { id: "clients-new", label: "New Client", path: "/clients" },
+      { id: "clients-kyc", label: "KYC Management", path: "/clients" },
     ],
   },
   {
@@ -56,10 +61,20 @@ export const navItems: NavItem[] = [
       { id: "loans-collections", label: "Collections", path: "/loans" },
     ],
   },
-  { id: "payments", label: "Payments & Transfers", icon: ArrowLeftRight, path: "/payments" },
+  {
+    id: "payments",
+    label: "Payments & Transfers",
+    icon: ArrowLeftRight,
+    path: "/payments",
+  },
   { id: "deposits", label: "Deposits", icon: PiggyBank, path: "/deposits" },
   { id: "treasury", label: "Treasury", icon: Landmark, path: "/treasury" },
-  { id: "reports", label: "Reports & Analytics", icon: BarChart3, path: "/reports" },
+  {
+    id: "reports",
+    label: "Reports & Analytics",
+    icon: BarChart3,
+    path: "/reports",
+  },
   { id: "compliance", label: "Compliance", icon: Shield, path: "/compliance" },
   { id: "settings", label: "Settings", icon: Settings, path: "/settings" },
 ]

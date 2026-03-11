@@ -10,10 +10,10 @@ export function StepProfile() {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h3 className={`text-xs font-semibold uppercase tracking-wide ${textMuted} mb-3`}>Customer Type</h3>
+        <h3 className={`text-xs font-semibold uppercase tracking-wide ${textMuted} mb-3`}>Client Type</h3>
         <div className="grid grid-cols-2 gap-3">
           {[
-            { value: "individual", label: "Individual", icon: User, desc: "Personal banking customer" },
+            { value: "individual", label: "Individual", icon: User, desc: "Personal banking client" },
             { value: "business", label: "Business", icon: Briefcase, desc: "Company or organisation" },
           ].map((opt) => (
             <label key={opt.value} className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-gray-900 bg-gray-50 p-3.5 transition-all hover:border-gray-900 dark:border-white/30 dark:bg-white/5">
@@ -55,7 +55,7 @@ export function StepProfile() {
               <Input icon={Globe} placeholder="e.g. Rwandan" />
             </FormField>
           </div>
-          <FormField label="Customer Segment" required>
+          <FormField label="Client Segment" required>
             <Select>
               <option value="">Select segment</option>
               <option>Retail</option>

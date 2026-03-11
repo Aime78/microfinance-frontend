@@ -1,12 +1,12 @@
 import { useState } from "react"
-import { customers } from "../data/mock"
-import type { CustomerFilter } from "../types"
+import { clients } from "../data/mock"
+import type { ClientFilter } from "../types"
 
-export function useCustomers() {
+export function useClients() {
   const [search, setSearch] = useState("")
-  const [filter, setFilter] = useState<CustomerFilter>("all")
+  const [filter, setFilter] = useState<ClientFilter>("all")
 
-  const filtered = customers.filter((c) => {
+  const filtered = clients.filter((c) => {
     const matchesFilter = filter === "all" || c.status === filter
     const q = search.toLowerCase()
     const matchesSearch =
@@ -18,5 +18,5 @@ export function useCustomers() {
     return matchesFilter && matchesSearch
   })
 
-  return { customers, filtered, search, setSearch, filter, setFilter }
+  return { clients, filtered, search, setSearch, filter, setFilter }
 }

@@ -119,7 +119,7 @@ export function RecentTransactions() {
                         : "text-gray-700 dark:text-slate-300"
                     }`}
                   >
-                    {tx.type === "credit" ? "+" : "-"}RWF {fmt(tx.amount)}
+                    {tx.type === "credit" ? "+" : "-"}${fmt(tx.amount)}
                   </span>
                 </td>
                 <td className="px-3 py-3 text-center">

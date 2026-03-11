@@ -67,11 +67,11 @@ export const transactions: Transaction[] = [
 ]
 
 export const loanPortfolio: LoanPortfolioItem[] = [
-  { label: "Personal", value: 38, amount: "RWF 142M" },
-  { label: "Mortgage", value: 55, amount: "RWF 206M" },
-  { label: "Business", value: 72, amount: "RWF 269M" },
-  { label: "Agriculture", value: 44, amount: "RWF 164M" },
-  { label: "Education", value: 29, amount: "RWF 108M" },
+  { label: "Personal", value: 38, amount: "$142M" },
+  { label: "Mortgage", value: 55, amount: "$206M" },
+  { label: "Business", value: 72, amount: "$269M" },
+  { label: "Agriculture", value: 44, amount: "$164M" },
+  { label: "Education", value: 29, amount: "$108M" },
 ]
 
 export const alerts: Alert[] = [
@@ -96,7 +96,7 @@ export const alerts: Alert[] = [
   {
     id: 4,
     type: "info",
-    message: "KYC renewal due for 14 customers this month",
+    message: "KYC renewal due for 14 clients this month",
     time: "5 hr ago",
   },
 ]

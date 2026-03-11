@@ -1,12 +1,6 @@
 import { useState } from "react"
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom"
-import {
-  ChevronDown,
-  Search,
-  Bell,
-  Landmark,
-  LogOut,
-} from "lucide-react"
+import { ChevronDown, Search, Bell, Landmark, LogOut } from "lucide-react"
 import { navItems, type NavItem } from "@/shared/config/navigation"
 
 function SidebarNavItem({ item }: { item: NavItem }) {
@@ -103,7 +97,7 @@ export function AppShell() {
             </div>
             <div>
               <p className="text-sm leading-none font-bold text-gray-900">
-                NexaBank
+                Cadeco
               </p>
               <p className="mt-0.5 text-[10px] text-gray-400">
                 Core Banking System
@@ -115,11 +109,11 @@ export function AppShell() {
           <div className="border-b border-gray-100 px-3 py-3">
             <button className="flex w-full items-center gap-2 rounded-xl bg-gray-50 px-3 py-2 transition-colors hover:bg-gray-100">
               <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#1976d2] text-[9px] font-bold text-white">
-                KG
+                GM
               </div>
               <div className="flex-1 text-left">
                 <p className="text-xs font-medium text-gray-700">
-                  Kigali HQ Branch
+                  Goma HQ Branch
                 </p>
               </div>
               <ChevronDown size={13} className="text-gray-400" />
@@ -169,7 +163,7 @@ export function AppShell() {
               />
               <input
                 type="text"
-                placeholder="Search customers, accounts, transactions..."
+                placeholder="Search clients, accounts, transactions..."
                 className="h-10 w-full rounded-xl border border-gray-200 bg-white pr-20 pl-10 text-sm text-gray-900 placeholder-gray-400 transition-all outline-none focus:border-[#1976d2] focus:ring-2 focus:ring-[#1976d2]/20"
               />
             </div>

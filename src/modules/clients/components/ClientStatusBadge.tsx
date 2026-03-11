@@ -1,12 +1,12 @@
 import { CheckCircle2, XCircle, Clock, AlertCircle } from "lucide-react"
-import type { Customer } from "../types"
+import type { Client } from "../types"
 
-export function CustomerStatusBadge({
+export function ClientStatusBadge({
   status,
 }: {
-  status: Customer["status"]
+  status: Client["status"]
 }) {
-  const styles: Record<Customer["status"], string> = {
+  const styles: Record<Client["status"], string> = {
     active:
       "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/20",
     inactive:
@@ -16,13 +16,13 @@ export function CustomerStatusBadge({
     suspended:
       "bg-red-50 text-red-700 border border-red-200 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/20",
   }
-  const icons: Record<Customer["status"], React.ReactNode> = {
+  const icons: Record<Client["status"], React.ReactNode> = {
     active: <CheckCircle2 size={10} />,
     inactive: <XCircle size={10} />,
     "kyc-pending": <Clock size={10} />,
     suspended: <AlertCircle size={10} />,
   }
-  const labels: Record<Customer["status"], string> = {
+  const labels: Record<Client["status"], string> = {
     active: "Active",
     inactive: "Inactive",
     "kyc-pending": "KYC Pending",

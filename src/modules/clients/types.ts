@@ -1,4 +1,4 @@
-export type Customer = {
+export type Client = {
   id: string
   name: string
   email: string
@@ -14,4 +14,9 @@ export type Customer = {
   segment: "retail" | "sme" | "corporate"
 }
 
-export type CustomerFilter = "all" | "active" | "inactive" | "kyc-pending" | "suspended"
+export type ClientFilter =
+  | "all"
+  | "active"
+  | "inactive"
+  | "kyc-pending"
+  | "suspended"

@@ -11,7 +11,11 @@ export function StepContact() {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h3 className={`text-xs font-semibold uppercase tracking-wide ${textMuted} mb-3`}>Contact Details</h3>
+        <h3
+          className={`text-xs font-semibold tracking-wide uppercase ${textMuted} mb-3`}
+        >
+          Contact Details
+        </h3>
         <div className="flex flex-col gap-3">
           <FormField label="Email Address" required>
             <Input type="email" icon={Mail} placeholder="name@example.com" />
@@ -28,13 +32,17 @@ export function StepContact() {
       </div>
 
       <div>
-        <h3 className={`text-xs font-semibold uppercase tracking-wide ${textMuted} mb-3`}>Residential Address</h3>
+        <h3
+          className={`text-xs font-semibold tracking-wide uppercase ${textMuted} mb-3`}
+        >
+          Residential Address
+        </h3>
         <div className="flex flex-col gap-3">
           <div className="grid grid-cols-2 gap-3">
             <FormField label="Province" required>
               <Select>
                 <option value="">Select province</option>
-                <option>Kigali City</option>
+                <option>Goma City</option>
                 <option>Northern</option>
                 <option>Southern</option>
                 <option>Eastern</option>
@@ -65,22 +73,41 @@ export function StepContact() {
       </div>
 
       <div>
-        <h3 className={`text-xs font-semibold uppercase tracking-wide ${textMuted} mb-3`}>Communication Preferences</h3>
+        <h3
+          className={`text-xs font-semibold tracking-wide uppercase ${textMuted} mb-3`}
+        >
+          Communication Preferences
+        </h3>
         <div className="flex flex-col gap-2">
           {[
-            { label: "Email notifications", sub: "Statements, alerts, and updates" },
+            {
+              label: "Email notifications",
+              sub: "Statements, alerts, and updates",
+            },
             { label: "SMS notifications", sub: "Transaction alerts and OTP" },
-            { label: "Marketing communications", sub: "Product offers and news" },
+            {
+              label: "Marketing communications",
+              sub: "Product offers and news",
+            },
           ].map((pref) => (
-            <label key={pref.label} className={`flex cursor-pointer items-center justify-between rounded-xl border ${border} p-3 hover:bg-gray-50 dark:hover:bg-white/3 transition-colors`}>
+            <label
+              key={pref.label}
+              className={`flex cursor-pointer items-center justify-between rounded-xl border ${border} p-3 transition-colors hover:bg-gray-50 dark:hover:bg-white/3`}
+            >
               <div>
-                <p className={`text-xs font-medium ${textSecondary}`}>{pref.label}</p>
+                <p className={`text-xs font-medium ${textSecondary}`}>
+                  {pref.label}
+                </p>
                 <p className={`text-[11px] ${textMuted}`}>{pref.sub}</p>
               </div>
               <div className="relative ml-4 shrink-0">
-                <input type="checkbox" defaultChecked className="peer sr-only" />
-                <div className="h-5 w-9 rounded-full bg-gray-200 peer-checked:bg-gray-900 transition-colors dark:bg-white/15 dark:peer-checked:bg-white" />
-                <div className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-4" />
+                <input
+                  type="checkbox"
+                  defaultChecked
+                  className="peer sr-only"
+                />
+                <div className="h-5 w-9 rounded-full bg-gray-200 transition-colors peer-checked:bg-gray-900 dark:bg-white/15 dark:peer-checked:bg-white" />
+                <div className="absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-4" />
               </div>
             </label>
           ))}

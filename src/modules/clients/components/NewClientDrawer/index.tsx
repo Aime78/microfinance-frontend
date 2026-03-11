@@ -64,12 +64,12 @@ function DrawerStepIndicator({
   )
 }
 
-type NewCustomerDrawerProps = {
+type NewClientDrawerProps = {
   open: boolean
   onClose: () => void
 }
 
-export function NewCustomerDrawer({ open, onClose }: NewCustomerDrawerProps) {
+export function NewClientDrawer({ open, onClose }: NewClientDrawerProps) {
   const [step, setStep] = useState<Step>("Profile")
   const stepIndex = STEPS.indexOf(step)
 
@@ -97,7 +97,7 @@ export function NewCustomerDrawer({ open, onClose }: NewCustomerDrawerProps) {
             </div>
             <div>
               <h2 className={`text-sm font-bold ${textPrimary}`}>
-                New Customer
+                New Client
               </h2>
               <p className={`text-[11px] ${textMuted}`}>
                 Step {stepIndex + 1} of {STEPS.length}
@@ -169,7 +169,7 @@ export function NewCustomerDrawer({ open, onClose }: NewCustomerDrawerProps) {
                   onClick={onClose}
                   className="flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
                 >
-                  <CheckCircle2 size={13} /> Create Customer
+                  <CheckCircle2 size={13} /> Create Client
                 </button>
               </>
             )}

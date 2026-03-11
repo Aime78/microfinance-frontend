@@ -14,18 +14,18 @@ import {
   Clock,
   AlertCircle,
 } from "lucide-react"
-import { CustomerAvatar } from "./CustomerAvatar"
-import { CustomerStatusBadge } from "./CustomerStatusBadge"
+import { ClientAvatar } from "./ClientAvatar"
+import { ClientStatusBadge } from "./ClientStatusBadge"
 import { fmt } from "@/shared/formatters/currency"
-import type { Customer, CustomerFilter } from "../types"
-import { customers } from "../data/mock"
+import type { Client, ClientFilter } from "../types"
+import { clients } from "../data/mock"
 
 const border = "border-gray-200 dark:border-white/5"
 const textPrimary = "text-gray-900 dark:text-white"
 const textSecondary = "text-gray-600 dark:text-slate-300"
 const textMuted = "text-gray-400 dark:text-slate-500"
 
-function KycBadge({ status }: { status: Customer["kycStatus"] }) {
+function KycBadge({ status }: { status: Client["kycStatus"] }) {
   if (status === "verified")
     return (
       <span className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-600 dark:text-blue-400">
@@ -45,44 +45,44 @@ function KycBadge({ status }: { status: Customer["kycStatus"] }) {
   )
 }
 
-type CustomerTableProps = {
-  filtered: Customer[]
+type ClientTableProps = {
+  filtered: Client[]
   search: string
   setSearch: (v: string) => void
-  filter: CustomerFilter
-  setFilter: (v: CustomerFilter) => void
-  onAddCustomer: () => void
+  filter: ClientFilter
+  setFilter: (v: ClientFilter) => void
+  onAddClient: () => void
 }
 
-export function CustomerTable({
+export function ClientTable({
   filtered,
   search,
   setSearch,
   filter,
   setFilter,
-  onAddCustomer,
-}: CustomerTableProps) {
-  const tabs: { key: CustomerFilter; label: string; count: number }[] = [
-    { key: "all", label: "All Customers", count: customers.length },
+  onAddClient,
+}: ClientTableProps) {
+  const tabs: { key: ClientFilter; label: string; count: number }[] = [
+    { key: "all", label: "All Clients", count: clients.length },
     {
       key: "active",
       label: "Active",
-      count: customers.filter((c) => c.status === "active").length,
+      count: clients.filter((c) => c.status === "active").length,
     },
     {
       key: "kyc-pending",
       label: "KYC Pending",
-      count: customers.filter((c) => c.status === "kyc-pending").length,
+      count: clients.filter((c) => c.status === "kyc-pending").length,
     },
     {
       key: "inactive",
       label: "Inactive",
-      count: customers.filter((c) => c.status === "inactive").length,
+      count: clients.filter((c) => c.status === "inactive").length,
     },
     {
       key: "suspended",
       label: "Suspended",
-      count: customers.filter((c) => c.status === "suspended").length,
+      count: clients.filter((c) => c.status === "suspended").length,
     },
   ]
 
@@ -94,10 +94,10 @@ export function CustomerTable({
       >
         <div>
           <h3 className={`text-sm font-semibold ${textPrimary}`}>
-            Customer Directory
+            Client Directory
           </h3>
           <p className={`mt-0.5 text-xs ${textMuted}`}>
-            {filtered.length} of {customers.length} customers
+            {filtered.length} of {clients.length} clients
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -126,10 +126,10 @@ export function CustomerTable({
             <Download size={12} /> Export
           </button>
           <button
-            onClick={onAddCustomer}
+            onClick={onAddClient}
             className="flex items-center gap-1.5 rounded-xl bg-gray-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
           >
-            <UserPlus size={12} /> Add Customer
+            <UserPlus size={12} /> Add Client
           </button>
         </div>
       </div>
@@ -167,7 +167,7 @@ export function CustomerTable({
             <tr
               className={`text-[11px] font-semibold tracking-wide uppercase ${textMuted} border-b ${border}`}
             >
-              <th className="px-5 py-3 text-left">Customer</th>
+              <th className="px-5 py-3 text-left">Client</th>
               <th className="px-4 py-3 text-left">Contact</th>
               <th className="px-4 py-3 text-left">Segment</th>
               <th className="px-4 py-3 text-right">Balance</th>
@@ -186,7 +186,7 @@ export function CustomerTable({
                   <div className="flex flex-col items-center gap-2">
                     <Users size={32} className={textMuted} />
                     <p className={`text-sm font-medium ${textSecondary}`}>
-                      No customers found
+                      No clients found
                     </p>
                     <p className={`text-xs ${textMuted}`}>
                       Try adjusting your search or filter.
@@ -200,10 +200,10 @@ export function CustomerTable({
                   key={c.id}
                   className="group transition-colors hover:bg-gray-50 dark:hover:bg-white/2"
                 >
-                  {/* Customer */}
+                  {/* Client */}
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-3">
-                      <CustomerAvatar name={c.name} type={c.type} />
+                      <ClientAvatar name={c.name} type={c.type} />
                       <div>
                         <p className={`text-xs font-semibold ${textSecondary}`}>
                           {c.name}
@@ -246,7 +246,7 @@ export function CustomerTable({
                   {/* Balance */}
                   <td className="px-4 py-3 text-right">
                     <span className={`text-xs font-semibold ${textSecondary}`}>
-                      RWF {fmt(c.totalBalance)}
+                      ${fmt(c.totalBalance)}
                     </span>
                   </td>
                   {/* Accounts */}
@@ -271,7 +271,7 @@ export function CustomerTable({
                   </td>
                   {/* Status */}
                   <td className="px-4 py-3 text-center">
-                    <CustomerStatusBadge status={c.status} />
+                    <ClientStatusBadge status={c.status} />
                   </td>
                   {/* Joined */}
                   <td className={`px-4 py-3 text-xs ${textMuted}`}>
@@ -312,7 +312,7 @@ export function CustomerTable({
         className={`flex items-center justify-between border-t ${border} px-5 py-3`}
       >
         <p className={`text-xs ${textMuted}`}>
-          Showing {filtered.length} of {customers.length} customers
+          Showing {filtered.length} of {clients.length} clients
         </p>
         <div className="flex items-center gap-1">
           {[1, 2, 3, "…", 12].map((page, i) => (

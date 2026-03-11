@@ -1,0 +1,41 @@
+import { useState } from "react"
+import { Users, CheckCircle2, AlertCircle, UserPlus } from "lucide-react"
+import { KpiCard } from "@/modules/dashboard/components/KpiCard"
+import { ClientTable } from "../components/ClientTable"
+import { NewClientDrawer } from "../components/NewClientDrawer"
+import { useClients } from "../hooks/useClients"
+
+export default function ClientsPage() {
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const { filtered, search, setSearch, filter, setFilter, clients } = useClients()
+
+  const stats = {
+    total: clients.length,
+    active: clients.filter((c) => c.status === "active").length,
+    kycPending: clients.filter((c) => c.kycStatus === "pending" || c.kycStatus === "expired").length,
+    newThisMonth: 2,
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      {/* Stats row */}
+      <div className="grid grid-cols-4 gap-4">
+        <KpiCard label="Total Clients" value={stats.total.toLocaleString()} sub="all time" trend="up" trendValue="+12%" icon={Users} />
+        <KpiCard label="Active Clients" value={stats.active.toLocaleString()} sub="vs last month" trend="up" trendValue="+4.2%" icon={CheckCircle2} />
+        <KpiCard label="KYC Issues" value={stats.kycPending.toLocaleString()} sub="need action" trend="down" trendValue="-1" icon={AlertCircle} />
+        <KpiCard label="New This Month" value={stats.newThisMonth.toLocaleString()} sub="March 2026" trend="up" trendValue="+2" icon={UserPlus} />
+      </div>
+
+      <ClientTable
+        filtered={filtered}
+        search={search}
+        setSearch={setSearch}
+        filter={filter}
+        setFilter={setFilter}
+        onAddClient={() => setDrawerOpen(true)}
+      />
+
+      <NewClientDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+    </div>
+  )
+}

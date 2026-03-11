@@ -2,7 +2,7 @@ import { createBrowserRouter } from "react-router-dom"
 import { FileText } from "lucide-react"
 import { AppShell } from "@/app/layouts/AppShell"
 import DashboardPage from "@/modules/dashboard/pages/DashboardPage"
-import CustomersPage from "@/modules/customers/pages/CustomersPage"
+import ClientsPage from "@/modules/clients/pages/ClientsPage"
 
 function PlaceholderPage({ title }: { title: string }) {
   return (
@@ -12,7 +12,9 @@ function PlaceholderPage({ title }: { title: string }) {
           <FileText size={28} className="text-gray-400" />
         </div>
         <h3 className="text-base font-semibold text-gray-600">{title}</h3>
-        <p className="mt-1 text-sm text-gray-400">This module is coming soon.</p>
+        <p className="mt-1 text-sm text-gray-400">
+          This module is coming soon.
+        </p>
       </div>
     </div>
   )
@@ -24,13 +26,22 @@ export const router = createBrowserRouter([
     children: [
       { path: "/", element: <DashboardPage /> },
       { path: "/dashboard", element: <DashboardPage /> },
-      { path: "/customers", element: <CustomersPage /> },
+      { path: "/clients", element: <ClientsPage /> },
       { path: "/payments", element: <PlaceholderPage title="Payments" /> },
-      { path: "/transactions", element: <PlaceholderPage title="Transactions" /> },
+      {
+        path: "/transactions",
+        element: <PlaceholderPage title="Transactions" />,
+      },
       { path: "/invoices", element: <PlaceholderPage title="Invoices" /> },
       { path: "/cards", element: <PlaceholderPage title="Cards" /> },
-      { path: "/saving-plans", element: <PlaceholderPage title="Saving Plans" /> },
-      { path: "/investments", element: <PlaceholderPage title="Investments" /> },
+      {
+        path: "/saving-plans",
+        element: <PlaceholderPage title="Saving Plans" />,
+      },
+      {
+        path: "/investments",
+        element: <PlaceholderPage title="Investments" />,
+      },
       { path: "/inbox", element: <PlaceholderPage title="Inbox" /> },
       { path: "/insights", element: <PlaceholderPage title="Insights" /> },
       { path: "/settings", element: <PlaceholderPage title="Settings" /> },
