@@ -13,8 +13,9 @@ export function useClients() {
       !q ||
       c.name.toLowerCase().includes(q) ||
       c.id.toLowerCase().includes(q) ||
-      c.email.toLowerCase().includes(q) ||
-      c.location.toLowerCase().includes(q)
+      c.phone.toLowerCase().includes(q) ||
+      c.identificationNumber.toLowerCase().includes(q) ||
+      c.email.toLowerCase().includes(q)
     return matchesFilter && matchesSearch
   })
 

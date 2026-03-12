@@ -3,6 +3,7 @@ import { FileText } from "lucide-react"
 import { AppShell } from "@/app/layouts/AppShell"
 import DashboardPage from "@/modules/dashboard/pages/DashboardPage"
 import ClientsPage from "@/modules/clients/pages/ClientsPage"
+import CreateClientPage from "@/modules/clients/pages/CreateClientPage"
 
 function PlaceholderPage({ title }: { title: string }) {
   return (
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
       { path: "/", element: <DashboardPage /> },
       { path: "/dashboard", element: <DashboardPage /> },
       { path: "/clients", element: <ClientsPage /> },
+      { path: "/clients/new", element: <CreateClientPage /> },
       { path: "/payments", element: <PlaceholderPage title="Payments" /> },
       {
         path: "/transactions",
