@@ -1,4 +1,5 @@
 import { ChevronDown, SlidersHorizontal } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 
 type Transaction = {
   id: string
@@ -16,7 +17,7 @@ const transactions: Transaction[] = [
     name: "Jean Pierre Habimana",
     category: "Loan Disbursement",
     date: "2026-03-09\n08:14:22",
-    amount: "RWF 2,500,000",
+    amount: "$2,500",
     note: "SME working capital loan — Acc #0023441",
     status: "Completed",
   },
@@ -25,7 +26,7 @@ const transactions: Transaction[] = [
     name: "Claudine Uwimana",
     category: "Loan Repayment",
     date: "2026-03-09\n09:02:05",
-    amount: "RWF 185,000",
+    amount: "$185",
     note: "Monthly instalment — Loan #LN-00871",
     status: "Completed",
   },
@@ -34,7 +35,7 @@ const transactions: Transaction[] = [
     name: "Kigali Traders Ltd",
     category: "Deposit",
     date: "2026-03-09\n10:45:30",
-    amount: "RWF 8,000,000",
+    amount: "$8,000",
     note: "Business savings deposit — Acc #0058812",
     status: "Completed",
   },
@@ -43,7 +44,7 @@ const transactions: Transaction[] = [
     name: "Emmanuel Nshimiyimana",
     category: "Funds Transfer",
     date: "2026-03-09\n11:30:17",
-    amount: "RWF 750,000",
+    amount: "$750",
     note: "Inter-bank transfer to BK — TXN #T9942",
     status: "Pending",
   },
@@ -52,31 +53,25 @@ const transactions: Transaction[] = [
     name: "Amahoro Cooperative",
     category: "Loan Disbursement",
     date: "2026-03-09\n12:08:44",
-    amount: "RWF 5,000,000",
+    amount: "$5,000",
     note: "Agricultural group loan — Acc #0031207",
     status: "Failed",
   },
 ]
 
 function StatusBadge({ status }: { status: Transaction["status"] }) {
-  if (status === "Completed") {
-    return (
-      <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-600">
-        Completed
-      </span>
-    )
-  }
-  if (status === "Failed") {
-    return (
-      <span className="rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-medium text-red-400">
-        Failed
-      </span>
-    )
+  const variants: Record<
+    Transaction["status"],
+    "success" | "failed" | "pending"
+  > = {
+    Completed: "success",
+    Failed: "failed",
+    Pending: "pending",
   }
   return (
-    <span className="rounded-full border border-yellow-200 bg-yellow-50 px-3 py-1 text-xs font-medium text-yellow-600">
-      Pending
-    </span>
+    <Badge variant={variants[status]} className="px-3 py-1">
+      {status}
+    </Badge>
   )
 }
 
@@ -112,7 +107,7 @@ export function TransactionHistory() {
         <table className="w-full">
           <thead>
             <tr className="border-b border-gray-100">
-              <ColHeader label="Customer / Reference" />
+              <ColHeader label="Client / Reference" />
               <ColHeader label="Date & Time" />
               <ColHeader label="Amount" />
               <ColHeader label="Note" />

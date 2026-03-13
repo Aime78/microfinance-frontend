@@ -15,7 +15,7 @@ const actions = [
   { label: "New Account", icon: Wallet },
   { label: "New Loan", icon: CreditCard },
   { label: "Transfer", icon: ArrowLeftRight },
-  { label: "New Customer", icon: Users },
+  { label: "New Client", icon: Users },
   { label: "Deposit", icon: PiggyBank },
   { label: "Report", icon: FileText },
 ]
@@ -47,7 +47,7 @@ export function QuickActions() {
       >
         <div className="text-center">
           <p className={`text-lg font-bold ${textPrimary}`}>2,847</p>
-          <p className={`mt-0.5 text-[10px] ${textMuted}`}>Total Customers</p>
+          <p className={`mt-0.5 text-[10px] ${textMuted}`}>Total Clients</p>
         </div>
         <div className="h-8 w-px bg-gray-200 dark:bg-white/10" />
         <div className="text-center">

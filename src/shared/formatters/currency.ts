@@ -6,6 +6,6 @@ export function fmt(n: number): string {
       : n.toString()
 }
 
-export function formatCurrency(n: number, currency = "RWF"): string {
+export function formatCurrency(n: number, currency = "USD"): string {
   return `${currency} ${n.toLocaleString()}`
 }

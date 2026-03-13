@@ -10,6 +10,7 @@ import {
 import { transactions } from "../data/mock"
 import { fmt } from "@/shared/formatters/currency"
 import type { Transaction } from "../types"
+import { Badge } from "@/components/ui/badge"
 
 const border = "border-gray-200 dark:border-white/5"
 const textPrimary = "text-gray-900 dark:text-white"
@@ -17,23 +18,24 @@ const textSecondary = "text-gray-600 dark:text-slate-300"
 const textMuted = "text-gray-400 dark:text-slate-500"
 
 function StatusBadge({ status }: { status: Transaction["status"] }) {
-  const styles: Record<Transaction["status"], string> = {
-    completed:
-      "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/20",
-    pending:
-      "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20",
-    failed:
-      "bg-red-50 text-red-700 border border-red-200 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/20",
+  const variants: Record<
+    Transaction["status"],
+    "success" | "failed" | "pending"
+  > = {
+    completed: "success",
+    pending: "pending",
+    failed: "failed",
+  }
+  const icons = {
+    completed: <CheckCircle2 size={10} />,
+    pending: <Clock size={10} />,
+    failed: <AlertCircle size={10} />,
   }
   return (
-    <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${styles[status]}`}
-    >
-      {status === "completed" && <CheckCircle2 size={10} />}
-      {status === "pending" && <Clock size={10} />}
-      {status === "failed" && <AlertCircle size={10} />}
+    <Badge variant={variants[status]}>
+      {icons[status]}
       {status.charAt(0).toUpperCase() + status.slice(1)}
-    </span>
+    </Badge>
   )
 }
 
@@ -119,7 +121,7 @@ export function RecentTransactions() {
                         : "text-gray-700 dark:text-slate-300"
                     }`}
                   >
-                    {tx.type === "credit" ? "+" : "-"}RWF {fmt(tx.amount)}
+                    {tx.type === "credit" ? "+" : "-"}${fmt(tx.amount)}
                   </span>
                 </td>
                 <td className="px-3 py-3 text-center">

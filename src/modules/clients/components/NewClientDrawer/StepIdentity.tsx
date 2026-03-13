@@ -1,7 +1,7 @@
 import { CreditCard as IdCard, CalendarDays, FileText, Shield, Upload } from "lucide-react"
-import { FormField } from "@/shared/ui/form-field"
-import { Input } from "@/shared/ui/input"
-import { Select } from "@/shared/ui/select"
+import { FormField } from "@/components/ui/form-field"
+import { Input } from "@/components/ui/input"
+import { Select } from "@/components/ui/select"
 
 const border = "border-gray-200 dark:border-white/5"
 const textSecondary = "text-gray-600 dark:text-slate-300"
@@ -81,7 +81,7 @@ export function StepIdentity() {
         </div>
         <div className="mt-3 flex flex-col gap-2">
           {[
-            { label: "PEP (Politically Exposed Person)", sub: "Declare if the customer holds a public position" },
+            { label: "PEP (Politically Exposed Person)", sub: "Declare if the client holds a public position" },
             { label: "Third-party beneficiary", sub: "Account operated on behalf of another person" },
           ].map((flag) => (
             <label key={flag.label} className={`flex cursor-pointer items-center justify-between rounded-xl border ${border} p-3 hover:bg-gray-50 dark:hover:bg-white/3 transition-colors`}>

@@ -1,7 +1,7 @@
 import { Building2 } from "lucide-react"
-import type { Customer } from "../types"
+import type { Client } from "../types"
 
-export function CustomerAvatar({ name, type }: { name: string; type: Customer["type"] }) {
+export function ClientAvatar({ name, type }: { name: string; type: Client["type"] }) {
   const initials = name
     .split(" ")
     .map((w) => w[0])

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { ChevronDown } from "lucide-react"
 
-// Values in millions (RWF)
+// Values in millions (USD)
 const data = [
   { month: "Jan", disbursed: 85, repaid: 62 },
   { month: "Feb", disbursed: 72, repaid: 95 },
@@ -45,13 +45,11 @@ function Bar({
           <p className="mb-1.5 font-semibold text-gray-900">{month} 2026</p>
           <div className="flex justify-between gap-4">
             <span className="text-gray-500">Disbursed</span>
-            <span className="font-semibold text-gray-900">
-              RWF {disbursed}M
-            </span>
+            <span className="font-semibold text-gray-900">${disbursed}M</span>
           </div>
           <div className="mt-0.5 flex justify-between gap-4">
             <span className="text-gray-500">Repaid</span>
-            <span className="font-semibold text-gray-900">RWF {repaid}M</span>
+            <span className="font-semibold text-gray-900">${repaid}M</span>
           </div>
         </div>
       )}
@@ -83,7 +81,7 @@ export function EarningChart() {
             Monthly Loan Portfolio
           </p>
           <div className="mt-1 flex items-center gap-3">
-            <span className="text-2xl font-bold text-gray-900">RWF 1.24B</span>
+            <span className="text-2xl font-bold text-gray-900">$1.24B</span>
             <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-600">
               + 8.1 %
             </span>

@@ -1,4 +1,5 @@
 import type { ReactNode, ElementType } from "react"
+import { Card, CardContent } from "@/components/ui/card"
 
 type KpiCardProps = {
   label: string
@@ -30,24 +31,26 @@ export function KpiCard({
     )
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-gray-100 bg-white p-5">
-      <div className="flex items-start justify-between">
-        <p className="text-sm font-medium text-gray-500">{label}</p>
-        {iconNode}
-      </div>
-      <p className="text-2xl font-bold text-gray-900">{value}</p>
-      <div className="flex items-center gap-2">
-        <span className="text-xs text-gray-400">{sub}</span>
-        <span
-          className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-            trend === "up"
-              ? "bg-blue-50 text-blue-600"
-              : "bg-red-50 text-red-500"
-          }`}
-        >
-          {trendValue}
-        </span>
-      </div>
-    </div>
+    <Card>
+      <CardContent className="flex flex-col gap-3 pt-4">
+        <div className="flex items-start justify-between">
+          <p className="text-sm font-medium text-gray-500">{label}</p>
+          {iconNode}
+        </div>
+        <p className="text-2xl font-bold text-gray-900">{value}</p>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-gray-400">{sub}</span>
+          <span
+            className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+              trend === "up"
+                ? "bg-blue-50 text-blue-600"
+                : "bg-red-50 text-red-500"
+            }`}
+          >
+            {trendValue}
+          </span>
+        </div>
+      </CardContent>
+    </Card>
   )
 }
