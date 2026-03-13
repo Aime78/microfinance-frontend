@@ -1,10 +1,14 @@
-import { Select } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
+import { FormField } from "@/components/ui/form-field"
+import { Button } from "@/components/ui/button"
 import { Upload, UserPlus, UserMinus } from "lucide-react"
-
-const textPrimary = "text-gray-900 dark:text-white"
-const textSecondary = "text-gray-600 dark:text-slate-300"
-const textMuted = "text-gray-400 dark:text-slate-500"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 
 type FormData = {
   addMandataire: boolean
@@ -26,48 +30,34 @@ type Props = {
 }
 
 export function StepAdditionalParties({ data, updateData }: Props) {
-  const handleMandataireFileChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleMandataireFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null
     updateData({ mandataireIdDocument: file })
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className={`text-lg font-semibold ${textPrimary}`}>
-          Additional Parties
-        </h2>
-        <p className={`mt-1 text-sm ${textMuted}`}>
-          Add mandataire or responsible person information if applicable
-        </p>
-      </div>
-
+    <div className="space-y-4">
       {/* Mandataire Section */}
-      <div className="rounded-xl border border-gray-200 p-5 dark:border-gray-700">
-        <div className="mb-4 flex items-center justify-between">
+      <div className="rounded-xl border border-gray-200 p-5">
+        <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className={`text-sm font-semibold ${textSecondary}`}>
+            <p className="text-sm font-semibold text-gray-800">
               Mandataire (Representative)
-            </h3>
-            <p className={`mt-0.5 text-xs ${textMuted}`}>
-              Optional: Add a representative for the client
+            </p>
+            <p className="mt-0.5 text-xs text-gray-500">
+              Optional — add a representative authorised to act for the client
             </p>
           </div>
-          <button
+          <Button
             type="button"
+            size="sm"
+            variant={data.addMandataire ? "destructive" : "outline"}
             onClick={() => updateData({ addMandataire: !data.addMandataire })}
-            className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
-              data.addMandataire
-                ? "bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900/30 dark:text-red-400"
-                : "bg-blue-100 text-blue-700 hover:bg-blue-200 dark:bg-blue-900/30 dark:text-blue-400"
-            }`}
           >
             {data.addMandataire ? (
               <>
                 <UserMinus size={14} />
-                Remove Mandataire
+                Remove
               </>
             ) : (
               <>
@@ -75,102 +65,62 @@ export function StepAdditionalParties({ data, updateData }: Props) {
                 Add Mandataire
               </>
             )}
-          </button>
+          </Button>
         </div>
 
         {data.addMandataire && (
-          <div className="space-y-4 border-t border-gray-200 pt-4 dark:border-gray-700">
+          <div className="mt-5 space-y-4 border-t border-gray-100 pt-5">
             <div className="grid grid-cols-3 gap-4">
-              <div>
-                <label
-                  className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-                >
-                  First Name <span className="text-red-500">*</span>
-                </label>
+              <FormField label="First Name" required>
                 <Input
                   value={data.mandataireFirstName}
-                  onChange={(e) =>
-                    updateData({ mandataireFirstName: e.target.value })
-                  }
+                  onChange={(e) => updateData({ mandataireFirstName: e.target.value })}
                   placeholder="First name"
-                  required={data.addMandataire}
                 />
-              </div>
-              <div>
-                <label
-                  className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-                >
-                  Middle Name
-                </label>
+              </FormField>
+              <FormField label="Middle Name">
                 <Input
                   value={data.mandataireMiddleName}
-                  onChange={(e) =>
-                    updateData({ mandataireMiddleName: e.target.value })
-                  }
+                  onChange={(e) => updateData({ mandataireMiddleName: e.target.value })}
                   placeholder="Middle name"
                 />
-              </div>
-              <div>
-                <label
-                  className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-                >
-                  Last Name <span className="text-red-500">*</span>
-                </label>
+              </FormField>
+              <FormField label="Last Name" required>
                 <Input
                   value={data.mandataireLastName}
-                  onChange={(e) =>
-                    updateData({ mandataireLastName: e.target.value })
-                  }
+                  onChange={(e) => updateData({ mandataireLastName: e.target.value })}
                   placeholder="Last name"
-                  required={data.addMandataire}
                 />
-              </div>
+              </FormField>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label
-                  className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-                >
-                  ID Type <span className="text-red-500">*</span>
-                </label>
+              <FormField label="ID Type" required>
                 <Select
                   value={data.mandataireIdType}
-                  onChange={(e) =>
-                    updateData({ mandataireIdType: e.target.value })
-                  }
-                  required={data.addMandataire}
+                  onValueChange={(v) => updateData({ mandataireIdType: v })}
                 >
-                  <option value="">Select ID type</option>
-                  <option value="national-id">National ID</option>
-                  <option value="passport">Passport</option>
-                  <option value="cepgl-card">CEPGL Card</option>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select ID type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="national-id">National ID</SelectItem>
+                    <SelectItem value="passport">Passport</SelectItem>
+                    <SelectItem value="cepgl-card">CEPGL Card</SelectItem>
+                  </SelectContent>
                 </Select>
-              </div>
-              <div>
-                <label
-                  className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-                >
-                  ID Number <span className="text-red-500">*</span>
-                </label>
+              </FormField>
+              <FormField label="ID Number" required>
                 <Input
                   value={data.mandataireIdNumber}
-                  onChange={(e) =>
-                    updateData({ mandataireIdNumber: e.target.value })
-                  }
+                  onChange={(e) => updateData({ mandataireIdNumber: e.target.value })}
                   placeholder="ID number"
-                  required={data.addMandataire}
                 />
-              </div>
+              </FormField>
             </div>
 
-            <div>
-              <label
-                className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-              >
-                ID Document Copy <span className="text-red-500">*</span>
-              </label>
-              <div className="rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 p-4 text-center dark:border-gray-600 dark:bg-gray-800">
+            <FormField label="ID Document Copy" required>
+              <div className="rounded-lg border-2 border-dashed border-gray-200 bg-gray-50 p-4 text-center transition-colors hover:border-blue-300">
                 <input
                   type="file"
                   id="mandataire-id"
@@ -182,98 +132,74 @@ export function StepAdditionalParties({ data, updateData }: Props) {
                   htmlFor="mandataire-id"
                   className="flex cursor-pointer items-center justify-center gap-2"
                 >
-                  <Upload size={16} className="text-blue-600" />
-                  <span className={`text-xs ${textSecondary}`}>
+                  <Upload size={15} className="text-blue-600" />
+                  <span className="text-xs text-gray-600">
                     {data.mandataireIdDocument
                       ? data.mandataireIdDocument.name
                       : "Click to upload ID document"}
                   </span>
                 </label>
               </div>
-            </div>
+            </FormField>
           </div>
         )}
       </div>
 
       {/* Minor Account Section */}
-      <div className="rounded-xl border border-gray-200 p-5 dark:border-gray-700">
-        <div className="mb-4 flex items-center justify-between">
+      <div className="rounded-xl border border-gray-200 p-5">
+        <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className={`text-sm font-semibold ${textSecondary}`}>
+            <p className="text-sm font-semibold text-gray-800">
               Responsible Person (For Minors)
-            </h3>
-            <p className={`mt-0.5 text-xs ${textMuted}`}>
-              Required only if client is under 18 years old
+            </p>
+            <p className="mt-0.5 text-xs text-gray-500">
+              Required only if the client is under 18 years old
             </p>
           </div>
-          <button
+          <Button
             type="button"
+            size="sm"
+            variant={data.isMinor ? "secondary" : "outline"}
             onClick={() => updateData({ isMinor: !data.isMinor })}
-            className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
-              data.isMinor
-                ? "bg-amber-100 text-amber-700 hover:bg-amber-200 dark:bg-amber-900/30 dark:text-amber-400"
-                : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300"
-            }`}
           >
-            {data.isMinor ? "Client is Minor" : "Client is Adult"}
-          </button>
+            {data.isMinor ? "Client is Minor" : "Mark as Minor"}
+          </Button>
         </div>
 
         {data.isMinor && (
-          <div className="space-y-4 border-t border-gray-200 pt-4 dark:border-gray-700">
+          <div className="mt-5 space-y-4 border-t border-gray-100 pt-5">
             <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label
-                  className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-                >
-                  Responsible Person Name{" "}
-                  <span className="text-red-500">*</span>
-                </label>
+              <FormField label="Responsible Person Name" required>
                 <Input
                   value={data.responsiblePersonName}
-                  onChange={(e) =>
-                    updateData({ responsiblePersonName: e.target.value })
-                  }
-                  placeholder="Full name of responsible person"
-                  required={data.isMinor}
+                  onChange={(e) => updateData({ responsiblePersonName: e.target.value })}
+                  placeholder="Full name"
                 />
-              </div>
-              <div>
-                <label
-                  className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-                >
-                  ID Document <span className="text-red-500">*</span>
-                </label>
+              </FormField>
+              <FormField label="Responsible Person ID" required>
                 <Input
                   value={data.responsiblePersonId}
-                  onChange={(e) =>
-                    updateData({ responsiblePersonId: e.target.value })
-                  }
+                  onChange={(e) => updateData({ responsiblePersonId: e.target.value })}
                   placeholder="ID number"
-                  required={data.isMinor}
                 />
-              </div>
+              </FormField>
             </div>
-            <div>
-              <label
-                className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-              >
-                Relationship to Minor <span className="text-red-500">*</span>
-              </label>
+            <FormField label="Relationship to Minor" required>
               <Select
                 value={data.relationshipToMinor}
-                onChange={(e) =>
-                  updateData({ relationshipToMinor: e.target.value })
-                }
-                required={data.isMinor}
+                onValueChange={(v) => updateData({ relationshipToMinor: v })}
               >
-                <option value="">Select relationship</option>
-                <option value="parent">Parent</option>
-                <option value="guardian">Guardian</option>
-                <option value="sibling">Sibling</option>
-                <option value="other">Other Relative</option>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select relationship" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="parent">Parent</SelectItem>
+                  <SelectItem value="guardian">Guardian</SelectItem>
+                  <SelectItem value="sibling">Sibling</SelectItem>
+                  <SelectItem value="other">Other Relative</SelectItem>
+                </SelectContent>
               </Select>
-            </div>
+            </FormField>
           </div>
         )}
       </div>

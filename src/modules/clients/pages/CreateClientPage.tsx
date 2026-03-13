@@ -2,18 +2,15 @@ import { useState } from "react"
 import { ArrowLeft, ArrowRight, Check } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import { routes } from "@/shared/config/routes"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardFooter } from "@/components/ui/card"
+import { ScrollArea } from "@/components/ui/scroll-area"
 import { StepPersonalInfo } from "../components/CreateClientSteps/StepPersonalInfo"
-import { StepIdentification } from "../components/CreateClientSteps/StepIdentification"
 import { StepContact } from "../components/CreateClientSteps/StepContact"
 import { StepAdditionalParties } from "../components/CreateClientSteps/StepAdditionalParties"
 import { StepBiometrics } from "../components/CreateClientSteps/StepBiometrics"
 import { StepDocuments } from "../components/CreateClientSteps/StepDocuments"
 import { StepReview } from "../components/CreateClientSteps/StepReview"
-
-const border = "border-gray-200 dark:border-white/5"
-const textPrimary = "text-gray-900 dark:text-white"
-const textSecondary = "text-gray-600 dark:text-slate-300"
-const textMuted = "text-gray-400 dark:text-slate-500"
 
 type Step = {
   id: number
@@ -22,13 +19,16 @@ type Step = {
 }
 
 const steps: Step[] = [
-  { id: 1, title: "Personal Info", description: "Basic information" },
-  { id: 2, title: "Identification", description: "ID documents" },
-  { id: 3, title: "Contact", description: "Address & phone" },
-  { id: 4, title: "Additional Parties", description: "Mandataire & minor" },
+  {
+    id: 1,
+    title: "Personal Info",
+    description: "Personal details & identification",
+  },
+  { id: 2, title: "Contact", description: "Address & phone" },
+  { id: 3, title: "Additional Parties", description: "Mandataire & minor" },
+  { id: 4, title: "Documents", description: "Upload required files" },
   { id: 5, title: "Biometrics", description: "Signature & fingerprint" },
-  { id: 6, title: "Documents", description: "Upload files" },
-  { id: 7, title: "Review", description: "Confirm details" },
+  { id: 6, title: "Review", description: "Confirm & submit" },
 ]
 
 export default function CreateClientPage() {
@@ -46,12 +46,9 @@ export default function CreateClientPage() {
     maritalStatus: "",
     profession: "",
     provinceOfOrigin: "",
-
-    // Identification
     identificationType: "",
     identificationNumber: "",
     registrationNumber: "",
-    idDocumentFile: null as File | null,
 
     // Contact
     province: "",
@@ -91,15 +88,11 @@ export default function CreateClientPage() {
   }
 
   const handleNext = () => {
-    if (currentStep < steps.length) {
-      setCurrentStep(currentStep + 1)
-    }
+    if (currentStep < steps.length) setCurrentStep(currentStep + 1)
   }
 
   const handleBack = () => {
-    if (currentStep > 1) {
-      setCurrentStep(currentStep - 1)
-    }
+    if (currentStep > 1) setCurrentStep(currentStep - 1)
   }
 
   const handleSubmit = () => {
@@ -113,148 +106,169 @@ export default function CreateClientPage() {
       case 1:
         return <StepPersonalInfo data={formData} updateData={updateFormData} />
       case 2:
-        return (
-          <StepIdentification data={formData} updateData={updateFormData} />
-        )
-      case 3:
         return <StepContact data={formData} updateData={updateFormData} />
-      case 4:
+      case 3:
         return (
           <StepAdditionalParties data={formData} updateData={updateFormData} />
         )
+      case 4:
+        return <StepDocuments data={formData} updateData={updateFormData} />
       case 5:
         return <StepBiometrics data={formData} updateData={updateFormData} />
       case 6:
-        return <StepDocuments data={formData} updateData={updateFormData} />
-      case 7:
         return <StepReview data={formData} />
       default:
         return null
     }
   }
 
-  return (
-    <div className="flex h-screen flex-col bg-linear-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      {/* Header */}
-      <div
-        className={`shrink-0 border-b ${border} bg-white/80 backdrop-blur-sm dark:bg-gray-900/80`}
-      >
-        <div className="mx-auto max-w-5xl px-6 py-4">
-          <button
-            onClick={() => navigate(routes.clients.root)}
-            className={`flex items-center gap-2 text-sm font-medium transition-colors ${textSecondary} hover:text-gray-900 dark:hover:text-white`}
-          >
-            <ArrowLeft size={16} />
-            Back to Clients
-          </button>
-        </div>
-      </div>
+  const progressPercent = Math.round(
+    ((currentStep - 1) / (steps.length - 1)) * 100
+  )
+  const currentStepMeta = steps[currentStep - 1]
 
-      {/* Main Content - Scrollable */}
-      <div className="flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-5xl px-6 pt-8 pb-12">
-          {/* Title */}
-          <div className="mb-8 text-center">
-            <h1 className={`text-2xl font-bold ${textPrimary}`}>
+  return (
+    <div className="flex h-screen flex-col bg-gray-50">
+      {/* Header */}
+      <header className="shrink-0 border-b border-gray-100 bg-white">
+        <div className="flex items-center justify-between px-6 py-3">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate(routes.clients.root)}
+            className="gap-1.5 text-gray-600 hover:text-gray-900"
+          >
+            <ArrowLeft size={15} />
+            Back to Clients
+          </Button>
+          <div className="text-center">
+            <p className="text-[11px] font-medium text-gray-500">
+              Step {currentStep} of {steps.length}
+            </p>
+            <p className="text-sm font-semibold text-gray-900">
               Create New Client
-            </h1>
-            <p className={`mt-2 text-sm ${textMuted}`}>
-              Complete all steps to register a new client
             </p>
           </div>
-
-          {/* Stepper */}
-          <div className="mb-8">
-            <div className="flex items-center justify-between">
-              {steps.map((step, index) => (
-                <div key={step.id} className="flex flex-1 items-center">
-                  <div className="flex flex-col items-center">
-                    {/* Step Circle */}
-                    <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all ${
-                        currentStep > step.id
-                          ? "border-blue-500 bg-blue-500 text-white"
-                          : currentStep === step.id
-                            ? "border-blue-500 bg-blue-500 text-white"
-                            : "border-gray-300 bg-white text-gray-400 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-500"
-                      }`}
-                    >
-                      {currentStep > step.id ? (
-                        <Check size={18} />
-                      ) : (
-                        <span className="text-sm font-semibold">{step.id}</span>
-                      )}
-                    </div>
-                    {/* Step Label */}
-                    <div className="mt-2 text-center">
-                      <p
-                        className={`text-xs font-semibold ${
-                          currentStep >= step.id ? textPrimary : textMuted
-                        }`}
-                      >
-                        {step.title}
-                      </p>
-                      <p className={`text-[10px] ${textMuted}`}>
-                        {step.description}
-                      </p>
-                    </div>
-                  </div>
-                  {/* Connector Line */}
-                  {index < steps.length - 1 && (
-                    <div
-                      className={`mx-2 h-0.5 flex-1 transition-all ${
-                        currentStep > step.id
-                          ? "bg-blue-500"
-                          : "bg-gray-300 dark:bg-gray-600"
-                      }`}
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Form Card */}
-          <div
-            className={`rounded-2xl border ${border} bg-white p-8 shadow-sm dark:bg-gray-900`}
-          >
-            {renderStep()}
-          </div>
-
-          {/* Navigation Buttons */}
-          <div className="mt-6 flex items-center justify-between pb-8">
-            <button
-              onClick={handleBack}
-              disabled={currentStep === 1}
-              className={`flex items-center gap-2 rounded-xl border px-6 py-2.5 text-sm font-semibold transition-colors ${
-                currentStep === 1
-                  ? "cursor-not-allowed border-gray-200 bg-gray-100 text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-600"
-                  : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
-              }`}
-            >
-              <ArrowLeft size={16} />
-              Back
-            </button>
-
-            {currentStep < steps.length ? (
-              <button
-                onClick={handleNext}
-                className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
-              >
-                Continue
-                <ArrowRight size={16} />
-              </button>
-            ) : (
-              <button
-                onClick={handleSubmit}
-                className="flex items-center gap-2 rounded-xl bg-green-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-500"
-              >
-                <Check size={16} />
-                Submit Client
-              </button>
-            )}
+          <div className="w-32 text-right">
+            <span className="text-xs font-medium text-gray-500">
+              {progressPercent}% complete
+            </span>
           </div>
         </div>
+        {/* Progress bar */}
+        <div className="h-0.5 w-full bg-gray-100">
+          <div
+            className="h-full bg-[#1976d2] transition-all duration-300"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+      </header>
+
+      {/* Body */}
+      <div className="flex flex-1 overflow-hidden">
+        {/* Sidebar — Vertical Stepper */}
+        <aside className="w-56 shrink-0 overflow-y-auto border-r border-gray-100 bg-white px-5 py-7">
+          <p className="mb-5 text-[10px] font-semibold tracking-widest text-gray-400 uppercase">
+            Registration
+          </p>
+          <nav>
+            {steps.map((step, index) => {
+              const isCompleted = currentStep > step.id
+              const isActive = currentStep === step.id
+              return (
+                <div key={step.id} className="flex items-start gap-3">
+                  <div className="flex flex-col items-center">
+                    <div
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition-all ${
+                        isCompleted
+                          ? "border-[#1976d2] bg-[#1976d2] text-white"
+                          : isActive
+                            ? "border-[#1976d2] bg-[#e3f2fd] text-[#1565c0]"
+                            : "border-gray-200 bg-white text-gray-500"
+                      }`}
+                    >
+                      {isCompleted ? (
+                        <Check size={13} />
+                      ) : (
+                        <span className="text-[11px] font-semibold">
+                          {step.id}
+                        </span>
+                      )}
+                    </div>
+                    {index < steps.length - 1 && (
+                      <div
+                        className={`my-1 h-7 w-0.5 transition-all ${
+                          isCompleted ? "bg-[#1976d2]" : "bg-gray-200"
+                        }`}
+                      />
+                    )}
+                  </div>
+                  <div
+                    className={`pt-0.5 ${index < steps.length - 1 ? "pb-2" : ""}`}
+                  >
+                    <p
+                      className={`text-sm leading-tight font-medium ${
+                        isActive
+                          ? "text-[#1565c0]"
+                          : isCompleted
+                            ? "text-gray-700"
+                            : "text-gray-600"
+                      }`}
+                    >
+                      {step.title}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-gray-500">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
+          </nav>
+        </aside>
+
+        {/* Main Content */}
+        <ScrollArea className="flex-1 pb-12">
+          <main className="p-8">
+            <div className="mx-auto max-w-2xl">
+              <div className="mb-5">
+                <h1 className="text-lg font-bold text-gray-900">
+                  {currentStepMeta.title}
+                </h1>
+                <p className="mt-0.5 text-sm text-gray-500">
+                  {currentStepMeta.description}
+                </p>
+              </div>
+
+              <Card className="border-gray-200 shadow-sm">
+                <CardContent className="pt-6">{renderStep()}</CardContent>
+                <CardFooter className="flex justify-between">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleBack}
+                    disabled={currentStep === 1}
+                  >
+                    <ArrowLeft size={15} />
+                    Back
+                  </Button>
+
+                  {currentStep < steps.length ? (
+                    <Button size="sm" onClick={handleNext}>
+                      Continue
+                      <ArrowRight size={15} />
+                    </Button>
+                  ) : (
+                    <Button size="sm" onClick={handleSubmit}>
+                      <Check size={15} />
+                      Submit Client
+                    </Button>
+                  )}
+                </CardFooter>
+              </Card>
+            </div>
+          </main>
+        </ScrollArea>
       </div>
     </div>
   )

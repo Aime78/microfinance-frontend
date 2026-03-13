@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom"
 import { ChevronDown, Search, Bell, Landmark, LogOut } from "lucide-react"
+import { Input } from "@/components/ui/input"
 import { navItems, type NavItem } from "@/shared/config/navigation"
 
 function isPathActive(pathname: string, path: string, exact = false) {
@@ -35,22 +36,21 @@ function SidebarNavItem({ item }: { item: NavItem }) {
   const hasActiveChild = activeChildIndex !== -1
   const isInSection = isPathActive(location.pathname, item.path)
   const isParentActive = isInSection && !hasActiveChild
-  const [expanded, setExpanded] = useState(() => isInSection)
+  const [isExpanded, setIsExpanded] = useState(() => isInSection)
+  const expanded = isInSection || isExpanded
 
   const Icon = item.icon
-
-  useEffect(() => {
-    if (isInSection) {
-      setExpanded(true)
-    }
-  }, [isInSection])
 
   return (
     <div>
       <button
         onClick={() => {
           if (item.children) {
-            setExpanded((prev) => !prev)
+            if (isInSection) {
+              return
+            }
+
+            setIsExpanded((prev) => !prev)
           } else {
             navigate(item.path)
           }
@@ -187,15 +187,12 @@ export function AppShell() {
             <h1 className="text-xl font-bold text-gray-900">{activeLabel}</h1>
 
             {/* Search */}
-            <div className="relative mx-8 max-w-md flex-1">
-              <Search
-                size={16}
-                className="absolute top-1/2 left-3.5 -translate-y-1/2 text-gray-400"
-              />
-              <input
+            <div className="mx-8 max-w-md flex-1">
+              <Input
+                icon={Search}
                 type="text"
                 placeholder="Search clients, accounts, transactions..."
-                className="h-10 w-full rounded-xl border border-gray-200 bg-white pr-20 pl-10 text-sm text-gray-900 placeholder-gray-400 transition-all outline-none focus:border-[#1976d2] focus:ring-2 focus:ring-[#1976d2]/20"
+                className="h-10 border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 focus-visible:border-[#1976d2] focus-visible:ring-[#1976d2]/20"
               />
             </div>
 

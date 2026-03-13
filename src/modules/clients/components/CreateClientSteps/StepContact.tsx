@@ -1,9 +1,12 @@
-import { Select } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
-
-const textPrimary = "text-gray-900 dark:text-white"
-const textSecondary = "text-gray-600 dark:text-slate-300"
-const textMuted = "text-gray-400 dark:text-slate-500"
+import { FormField } from "@/components/ui/form-field"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 
 type FormData = {
   province: string
@@ -23,145 +26,89 @@ type Props = {
 export function StepContact({ data, updateData }: Props) {
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className={`text-lg font-semibold ${textPrimary}`}>
-          Contact Information
-        </h2>
-        <p className={`mt-1 text-sm ${textMuted}`}>
-          Enter the client's address and contact details
-        </p>
-      </div>
-
       {/* Address Section */}
       <div>
-        <h3 className={`mb-3 text-sm font-semibold ${textSecondary}`}>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
           Physical Address
-        </h3>
+        </p>
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
-            {/* Province */}
-            <div>
-              <label
-                className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-              >
-                Province <span className="text-red-500">*</span>
-              </label>
-              <Select
-                value={data.province}
-                onChange={(e) => updateData({ province: e.target.value })}
-                required
-              >
-                <option value="">Select province</option>
-                <option value="kinshasa">Kinshasa</option>
-                <option value="north-kivu">North Kivu</option>
-                <option value="south-kivu">South Kivu</option>
-                <option value="maniema">Maniema</option>
-                <option value="ituri">Ituri</option>
-                <option value="other">Other</option>
+            <FormField label="Province" required>
+              <Select value={data.province} onValueChange={(v) => updateData({ province: v })}>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select province" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="kinshasa">Kinshasa</SelectItem>
+                  <SelectItem value="north-kivu">North Kivu</SelectItem>
+                  <SelectItem value="south-kivu">South Kivu</SelectItem>
+                  <SelectItem value="maniema">Maniema</SelectItem>
+                  <SelectItem value="ituri">Ituri</SelectItem>
+                  <SelectItem value="other">Other</SelectItem>
+                </SelectContent>
               </Select>
-            </div>
+            </FormField>
 
-            {/* Commune */}
-            <div>
-              <label
-                className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-              >
-                Commune <span className="text-red-500">*</span>
-              </label>
+            <FormField label="Commune" required>
               <Input
                 value={data.commune}
                 onChange={(e) => updateData({ commune: e.target.value })}
                 placeholder="Enter commune"
-                required
               />
-            </div>
+            </FormField>
           </div>
 
           <div className="grid grid-cols-3 gap-4">
-            {/* Quartier */}
-            <div>
-              <label
-                className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-              >
-                Quartier <span className="text-red-500">*</span>
-              </label>
+            <FormField label="Quartier" required>
               <Input
                 value={data.quartier}
                 onChange={(e) => updateData({ quartier: e.target.value })}
                 placeholder="Enter quartier"
-                required
               />
-            </div>
+            </FormField>
 
-            {/* Avenue */}
-            <div>
-              <label
-                className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-              >
-                Avenue <span className="text-red-500">*</span>
-              </label>
+            <FormField label="Avenue" required>
               <Input
                 value={data.avenue}
                 onChange={(e) => updateData({ avenue: e.target.value })}
                 placeholder="Enter avenue"
-                required
               />
-            </div>
+            </FormField>
 
-            {/* Parcel Number */}
-            <div>
-              <label
-                className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-              >
-                Parcel Number
-              </label>
+            <FormField label="Parcel Number">
               <Input
                 value={data.parcelNumber}
                 onChange={(e) => updateData({ parcelNumber: e.target.value })}
-                placeholder="Enter parcel #"
+                placeholder="e.g. 042"
               />
-            </div>
+            </FormField>
           </div>
         </div>
       </div>
 
-      {/* Contact Section */}
+      {/* Contact Details */}
       <div>
-        <h3 className={`mb-3 text-sm font-semibold ${textSecondary}`}>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
           Contact Details
-        </h3>
+        </p>
         <div className="grid grid-cols-2 gap-4">
-          {/* Phone Number */}
-          <div>
-            <label
-              className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-            >
-              Phone Number <span className="text-red-500">*</span>
-            </label>
+          <FormField label="Phone Number" required>
             <Input
               type="tel"
               value={data.phoneNumber}
               onChange={(e) => updateData({ phoneNumber: e.target.value })}
               placeholder="+243 XXX XXX XXX"
-              required
             />
-          </div>
+          </FormField>
 
-          {/* Email */}
-          <div>
-            <label
-              className={`mb-1.5 block text-xs font-medium ${textSecondary}`}
-            >
-              Email Address
-            </label>
+          <FormField label="Email Address" hint="Optional">
             <Input
               type="email"
               value={data.email}
               onChange={(e) => updateData({ email: e.target.value })}
               placeholder="email@example.com"
             />
-            <p className={`mt-1 text-xs ${textMuted}`}>Optional</p>
-          </div>
+          </FormField>
         </div>
       </div>
     </div>
