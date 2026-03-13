@@ -7,12 +7,14 @@ import {
   MoreHorizontal,
   ArrowUpDown,
 } from "lucide-react"
+import { useNavigate } from "react-router-dom"
 import type { Client, ClientFilter } from "../types"
 import { clients } from "../data/mock"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
+import { routes } from "@/shared/config/routes"
 
 const border = "border-gray-200 dark:border-white/5"
 const textPrimary = "text-gray-900 dark:text-white"
@@ -87,6 +89,7 @@ export function ClientTable({
   setFilter,
   onAddClient,
 }: ClientTableProps) {
+  const navigate = useNavigate()
   const displayedClients = filtered
 
   const tabs: { key: ClientFilter; label: string; count: number }[] = [
@@ -287,6 +290,7 @@ export function ClientTable({
                         <button
                           className={`rounded-lg p-1.5 transition-colors ${textMuted} hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-white/10 dark:hover:text-slate-200`}
                           title="View profile"
+                          onClick={() => navigate(routes.clients.detail(c.id))}
                         >
                           <Eye size={14} />
                         </button>

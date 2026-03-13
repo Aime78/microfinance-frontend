@@ -4,6 +4,7 @@ import { AppShell } from "@/app/layouts/AppShell"
 import DashboardPage from "@/modules/dashboard/pages/DashboardPage"
 import ClientsPage from "@/modules/clients/pages/ClientsPage"
 import CreateClientPage from "@/modules/clients/pages/CreateClientPage"
+import ClientDetailsPage from "@/modules/clients/pages/ClientDetailsPage"
 import { routes } from "@/shared/config/routes"
 
 function PlaceholderPage({ title }: { title: string }) {
@@ -36,7 +37,7 @@ export const router = createBrowserRouter([
       },
       {
         path: routes.clients.detail(),
-        element: <PlaceholderPage title="Client Details" />,
+        element: <ClientDetailsPage />,
       },
       {
         path: routes.clients.edit(),

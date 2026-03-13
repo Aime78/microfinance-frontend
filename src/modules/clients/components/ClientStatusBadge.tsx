@@ -1,20 +1,16 @@
 import { CheckCircle2, XCircle, Clock, AlertCircle } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import type { Client } from "../types"
 
-export function ClientStatusBadge({
-  status,
-}: {
-  status: Client["status"]
-}) {
-  const styles: Record<Client["status"], string> = {
-    active:
-      "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/20",
-    inactive:
-      "bg-gray-100 text-gray-500 border border-gray-200 dark:bg-white/5 dark:text-slate-400 dark:border-white/10",
-    "kyc-pending":
-      "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20",
-    suspended:
-      "bg-red-50 text-red-700 border border-red-200 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/20",
+export function ClientStatusBadge({ status }: { status: Client["status"] }) {
+  const variants: Record<
+    Client["status"],
+    "active" | "default" | "pending" | "suspended"
+  > = {
+    active: "active",
+    inactive: "default",
+    "kyc-pending": "pending",
+    suspended: "suspended",
   }
   const icons: Record<Client["status"], React.ReactNode> = {
     active: <CheckCircle2 size={10} />,
@@ -29,11 +25,9 @@ export function ClientStatusBadge({
     suspended: "Suspended",
   }
   return (
-    <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${styles[status]}`}
-    >
+    <Badge variant={variants[status]}>
       {icons[status]}
       {labels[status]}
-    </span>
+    </Badge>
   )
 }
