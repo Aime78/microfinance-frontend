@@ -14,6 +14,14 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
 import { routes } from "@/shared/config/routes"
 
 const border = "border-gray-200 dark:border-white/5"
@@ -163,50 +171,44 @@ export function ClientTable({
       </div>
 
       {/* Table — pt-2 creates gap so rows don't touch the tabs */}
-      <div className="overflow-x-auto px-6 pt-2">
-        <table className="w-full">
-          <thead>
-            <tr className="bg-gray-100 dark:bg-white/5">
-              <th className="px-2 py-3 text-left text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
+      <div className="px-6 pt-2">
+        <Table>
+          <TableHeader>
+            <TableRow className="bg-gray-100 hover:bg-gray-100 dark:bg-white/5 dark:hover:bg-white/5 border-0">
+              <TableHead className="px-2 py-3 text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
                 <div className="flex items-center gap-1.5">
                   Client
-                  <ArrowUpDown
-                    size={11}
-                    className="text-gray-600 dark:text-slate-300"
-                  />
+                  <ArrowUpDown size={11} className="text-gray-600 dark:text-slate-300" />
                 </div>
-              </th>
-              <th className="px-4 py-3 text-left text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
+              </TableHead>
+              <TableHead className="px-4 py-3 text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
                 Gender
-              </th>
-              <th className="px-4 py-3 text-left text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
+              </TableHead>
+              <TableHead className="px-4 py-3 text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
                 Phone
-              </th>
-              <th className="px-4 py-3 text-left text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
+              </TableHead>
+              <TableHead className="px-4 py-3 text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
                 ID Type
-              </th>
-              <th className="px-4 py-3 text-left text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
+              </TableHead>
+              <TableHead className="px-4 py-3 text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
                 ID Number
-              </th>
-              <th className="px-4 py-3 text-left text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
+              </TableHead>
+              <TableHead className="px-4 py-3 text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
                 Status
-              </th>
-              <th className="px-4 py-3 text-left text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
+              </TableHead>
+              <TableHead className="px-4 py-3 text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-slate-300">
                 <div className="flex items-center gap-1.5">
                   Created
-                  <ArrowUpDown
-                    size={11}
-                    className="text-gray-600 dark:text-slate-300"
-                  />
+                  <ArrowUpDown size={11} className="text-gray-600 dark:text-slate-300" />
                 </div>
-              </th>
-              <th className="w-24 px-2 py-3" />
-            </tr>
-          </thead>
-          <tbody>
+              </TableHead>
+              <TableHead className="w-24 px-2 py-3" />
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {displayedClients.length === 0 ? (
-              <tr>
-                <td colSpan={8} className="py-14 text-center">
+              <TableRow className="hover:bg-transparent border-0">
+                <TableCell colSpan={8} className="py-14 text-center">
                   <div className="flex flex-col items-center gap-2">
                     <Users size={32} className={textMuted} />
                     <p className={`text-sm font-medium ${textMuted}`}>
@@ -216,104 +218,97 @@ export function ClientTable({
                       Try adjusting your search or filters.
                     </p>
                   </div>
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ) : (
-              displayedClients.map((c, idx) => {
-                const isLast = idx === displayedClients.length - 1
-                return (
-                  <tr
-                    key={c.id}
-                    className={`group transition-colors hover:bg-gray-50/80 dark:hover:bg-white/2 ${
-                      !isLast ? `border-b ${border}` : ""
-                    }`}
-                  >
-                    {/* Client — name + ID */}
-                    <td className="px-2 py-4">
-                      <div>
-                        <p className={`text-sm font-semibold ${textSecondary}`}>
-                          {c.name}
-                        </p>
-                        <p
-                          className={`mt-0.5 font-mono text-xs ${textSecondary}`}
-                        >
-                          {c.id}
-                        </p>
-                      </div>
-                    </td>
+              displayedClients.map((c) => (
+                <TableRow
+                  key={c.id}
+                  className={`group border-gray-200 transition-colors hover:bg-gray-50/80 dark:border-white/5 dark:hover:bg-white/2`}
+                >
+                  {/* Client — name + ID */}
+                  <TableCell className="px-2 py-4">
+                    <div>
+                      <p className={`text-sm font-semibold ${textSecondary}`}>
+                        {c.name}
+                      </p>
+                      <p className={`mt-0.5 font-mono text-xs ${textSecondary}`}>
+                        {c.id}
+                      </p>
+                    </div>
+                  </TableCell>
 
-                    {/* Gender */}
-                    <td className="px-4 py-4">
-                      <span className={`text-sm ${textSecondary}`}>
-                        {formatGender(c.gender)}
-                      </span>
-                    </td>
+                  {/* Gender */}
+                  <TableCell className="px-4 py-4">
+                    <span className={`text-sm ${textSecondary}`}>
+                      {formatGender(c.gender)}
+                    </span>
+                  </TableCell>
 
-                    {/* Phone */}
-                    <td className="px-4 py-4">
-                      <span className={`text-sm ${textSecondary}`}>
-                        {c.phone}
-                      </span>
-                    </td>
+                  {/* Phone */}
+                  <TableCell className="px-4 py-4">
+                    <span className={`text-sm ${textSecondary}`}>
+                      {c.phone}
+                    </span>
+                  </TableCell>
 
-                    {/* ID Type */}
-                    <td className="px-4 py-4">
-                      <IdTypeBadge type={c.identificationType} />
-                    </td>
+                  {/* ID Type */}
+                  <TableCell className="px-4 py-4">
+                    <IdTypeBadge type={c.identificationType} />
+                  </TableCell>
 
-                    {/* ID Number */}
-                    <td className="px-4 py-4">
-                      <span className={`font-mono text-xs ${textSecondary}`}>
-                        {c.identificationNumber}
-                      </span>
-                    </td>
+                  {/* ID Number */}
+                  <TableCell className="px-4 py-4">
+                    <span className={`font-mono text-xs ${textSecondary}`}>
+                      {c.identificationNumber}
+                    </span>
+                  </TableCell>
 
-                    {/* Status */}
-                    <td className="px-4 py-4">
-                      <StatusBadge status={c.status} />
-                    </td>
+                  {/* Status */}
+                  <TableCell className="px-4 py-4">
+                    <StatusBadge status={c.status} />
+                  </TableCell>
 
-                    {/* Created Date */}
-                    <td className="px-4 py-4">
-                      <span className={`text-sm ${textSecondary}`}>
-                        {new Date(c.createdDate).toLocaleDateString("en-US", {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                        })}
-                      </span>
-                    </td>
+                  {/* Created Date */}
+                  <TableCell className="px-4 py-4">
+                    <span className={`text-sm ${textSecondary}`}>
+                      {new Date(c.createdDate).toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                      })}
+                    </span>
+                  </TableCell>
 
-                    {/* Actions */}
-                    <td className="px-2 py-4">
-                      <div className="invisible flex items-center justify-end gap-0.5 group-hover:visible">
-                        <button
-                          className={`rounded-lg p-1.5 transition-colors ${textMuted} hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-white/10 dark:hover:text-slate-200`}
-                          title="View profile"
-                          onClick={() => navigate(routes.clients.detail(c.id))}
-                        >
-                          <Eye size={14} />
-                        </button>
-                        <button
-                          className={`rounded-lg p-1.5 transition-colors ${textMuted} hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-white/10 dark:hover:text-slate-300`}
-                          title="Edit"
-                        >
-                          <Edit2 size={14} />
-                        </button>
-                        <button
-                          className={`rounded-lg p-1.5 transition-colors ${textMuted} hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-white/10 dark:hover:text-slate-300`}
-                          title="More"
-                        >
-                          <MoreHorizontal size={14} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                )
-              })
+                  {/* Actions */}
+                  <TableCell className="px-2 py-4">
+                    <div className="invisible flex items-center justify-end gap-0.5 group-hover:visible">
+                      <button
+                        className={`rounded-lg p-1.5 transition-colors ${textMuted} hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-white/10 dark:hover:text-slate-200`}
+                        title="View profile"
+                        onClick={() => navigate(routes.clients.detail(c.id))}
+                      >
+                        <Eye size={14} />
+                      </button>
+                      <button
+                        className={`rounded-lg p-1.5 transition-colors ${textMuted} hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-white/10 dark:hover:text-slate-300`}
+                        title="Edit"
+                      >
+                        <Edit2 size={14} />
+                      </button>
+                      <button
+                        className={`rounded-lg p-1.5 transition-colors ${textMuted} hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-white/10 dark:hover:text-slate-300`}
+                        title="More"
+                      >
+                        <MoreHorizontal size={14} />
+                      </button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))
             )}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
 
       {/* Footer */}
