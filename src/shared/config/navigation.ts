@@ -10,6 +10,7 @@ import {
   Shield,
   Wallet,
 } from "lucide-react"
+import { routes } from "@/shared/config/routes"
 
 export type NavItem = {
   id: string
@@ -25,28 +26,40 @@ export const navItems: NavItem[] = [
     id: "dashboard",
     label: "Dashboard",
     icon: LayoutDashboard,
-    path: "/dashboard",
+    path: routes.dashboard,
   },
   {
     id: "clients",
     label: "Clients",
     icon: Users,
-    path: "/clients",
+    path: routes.clients.root,
     children: [
-      { id: "clients-all", label: "All Clients", path: "/clients" },
-      { id: "clients-new", label: "New Client", path: "/clients" },
-      { id: "clients-kyc", label: "KYC Management", path: "/clients" },
+      { id: "clients-all", label: "All Clients", path: routes.clients.root },
+      { id: "clients-new", label: "New Client", path: routes.clients.new },
+      { id: "clients-kyc", label: "KYC Management", path: routes.clients.kyc },
     ],
   },
   {
     id: "accounts",
     label: "Accounts",
     icon: Wallet,
-    path: "/accounts",
+    path: routes.accounts.root,
     children: [
-      { id: "accounts-current", label: "Current Accounts", path: "/accounts" },
-      { id: "accounts-savings", label: "Savings Accounts", path: "/accounts" },
-      { id: "accounts-fixed", label: "Fixed Deposits", path: "/accounts" },
+      {
+        id: "accounts-current",
+        label: "Current Accounts",
+        path: routes.accounts.current,
+      },
+      {
+        id: "accounts-savings",
+        label: "Savings Accounts",
+        path: routes.accounts.savings,
+      },
+      {
+        id: "accounts-fixed",
+        label: "Fixed Deposits",
+        path: routes.accounts.fixedDeposits,
+      },
     ],
   },
   {
@@ -54,27 +67,40 @@ export const navItems: NavItem[] = [
     label: "Loans & Credit",
     icon: CreditCard,
     badge: 7,
-    path: "/loans",
+    path: routes.loans.root,
     children: [
-      { id: "loans-applications", label: "Applications", path: "/loans" },
-      { id: "loans-active", label: "Active Loans", path: "/loans" },
-      { id: "loans-collections", label: "Collections", path: "/loans" },
+      {
+        id: "loans-applications",
+        label: "Applications",
+        path: routes.loans.applications,
+      },
+      { id: "loans-active", label: "Active Loans", path: routes.loans.active },
+      {
+        id: "loans-collections",
+        label: "Collections",
+        path: routes.loans.collections,
+      },
     ],
   },
   {
     id: "payments",
     label: "Payments & Transfers",
     icon: ArrowLeftRight,
-    path: "/payments",
+    path: routes.payments,
   },
-  { id: "deposits", label: "Deposits", icon: PiggyBank, path: "/deposits" },
-  { id: "treasury", label: "Treasury", icon: Landmark, path: "/treasury" },
+  { id: "deposits", label: "Deposits", icon: PiggyBank, path: routes.deposits },
+  { id: "treasury", label: "Treasury", icon: Landmark, path: routes.treasury },
   {
     id: "reports",
     label: "Reports & Analytics",
     icon: BarChart3,
-    path: "/reports",
+    path: routes.reports,
   },
-  { id: "compliance", label: "Compliance", icon: Shield, path: "/compliance" },
-  { id: "settings", label: "Settings", icon: Settings, path: "/settings" },
+  {
+    id: "compliance",
+    label: "Compliance",
+    icon: Shield,
+    path: routes.compliance,
+  },
+  { id: "settings", label: "Settings", icon: Settings, path: routes.settings },
 ]

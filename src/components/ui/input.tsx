@@ -1,20 +1,18 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-const textMuted = "text-gray-400 dark:text-slate-500"
-
 type InputProps = React.ComponentProps<"input"> & {
   icon?: React.ElementType
 }
 
 function Input({ className, icon: Icon, ...props }: InputProps) {
   const base =
-    "h-9 w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-xs text-gray-800 placeholder-gray-400 outline-none transition-all focus:border-gray-400 focus:bg-white dark:border-white/8 dark:bg-white/5 dark:text-slate-200 dark:placeholder-slate-600 dark:focus:border-white/20 dark:focus:bg-white/8"
+    "h-9 w-full rounded-xl border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
 
   if (Icon) {
     return (
       <div className="relative">
-        <Icon size={12} className={`absolute left-3 top-1/2 -translate-y-1/2 ${textMuted}`} />
+        <Icon size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
         <input className={cn(base, "pl-8", className)} {...props} />
       </div>
     )

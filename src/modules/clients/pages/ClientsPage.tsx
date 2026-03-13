@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom"
+import { routes } from "@/shared/config/routes"
 import { ClientTable } from "../components/ClientTable"
 import { useClients } from "../hooks/useClients"
 
@@ -14,7 +15,7 @@ export default function ClientsPage() {
         setSearch={setSearch}
         filter={filter}
         setFilter={setFilter}
-        onAddClient={() => navigate("/clients/new")}
+        onAddClient={() => navigate(routes.clients.new)}
       />
     </div>
   )

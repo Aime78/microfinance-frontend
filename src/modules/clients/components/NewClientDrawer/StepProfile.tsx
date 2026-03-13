@@ -1,7 +1,7 @@
 import { User, Briefcase, CalendarDays, Globe, Upload } from "lucide-react"
-import { FormField } from "@/shared/ui/form-field"
-import { Input } from "@/shared/ui/input"
-import { Select } from "@/shared/ui/select"
+import { FormField } from "@/components/ui/form-field"
+import { Input } from "@/components/ui/input"
+import { Select } from "@/components/ui/select"
 
 const textSecondary = "text-gray-600 dark:text-slate-300"
 const textMuted = "text-gray-400 dark:text-slate-500"

@@ -1,6 +1,6 @@
 import { Wallet, PiggyBank, Landmark } from "lucide-react"
-import { FormField } from "@/shared/ui/form-field"
-import { Select } from "@/shared/ui/select"
+import { FormField } from "@/components/ui/form-field"
+import { Select } from "@/components/ui/select"
 
 const border = "border-gray-200 dark:border-white/5"
 const textSecondary = "text-gray-600 dark:text-slate-300"

@@ -1,4 +1,5 @@
 import { ChevronDown, SlidersHorizontal } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 
 type Transaction = {
   id: string
@@ -59,24 +60,18 @@ const transactions: Transaction[] = [
 ]
 
 function StatusBadge({ status }: { status: Transaction["status"] }) {
-  if (status === "Completed") {
-    return (
-      <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-600">
-        Completed
-      </span>
-    )
-  }
-  if (status === "Failed") {
-    return (
-      <span className="rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-medium text-red-400">
-        Failed
-      </span>
-    )
+  const variants: Record<
+    Transaction["status"],
+    "success" | "failed" | "pending"
+  > = {
+    Completed: "success",
+    Failed: "failed",
+    Pending: "pending",
   }
   return (
-    <span className="rounded-full border border-yellow-200 bg-yellow-50 px-3 py-1 text-xs font-medium text-yellow-600">
-      Pending
-    </span>
+    <Badge variant={variants[status]} className="px-3 py-1">
+      {status}
+    </Badge>
   )
 }
 

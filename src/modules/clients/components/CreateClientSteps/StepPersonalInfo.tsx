@@ -1,5 +1,5 @@
-import { Select } from "@/shared/ui/select"
-import { Input } from "@/shared/ui/input"
+import { Select } from "@/components/ui/select"
+import { Input } from "@/components/ui/input"
 
 const textPrimary = "text-gray-900 dark:text-white"
 const textSecondary = "text-gray-600 dark:text-slate-300"

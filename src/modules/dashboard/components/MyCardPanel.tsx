@@ -9,6 +9,7 @@ import {
   Clock,
 } from "lucide-react"
 import { useNavigate } from "react-router-dom"
+import { routes } from "@/shared/config/routes"
 
 function QuickActionBtn({
   icon: Icon,
@@ -148,25 +149,25 @@ export function MyCardPanel() {
               icon={UserPlus}
               label="New Client"
               color="bg-[#1976d2]"
-              path="/clients"
+              path={routes.clients.new}
             />
             <QuickActionBtn
               icon={CreditCard}
               label="New Loan"
               color="bg-[#2196f3]"
-              path="/loans"
+              path={routes.loans.root}
             />
             <QuickActionBtn
               icon={ArrowLeftRight}
               label="Transfer"
               color="bg-gray-700"
-              path="/payments"
+              path={routes.payments}
             />
             <QuickActionBtn
               icon={PiggyBank}
               label="Deposit"
               color="bg-gray-500"
-              path="/deposits"
+              path={routes.deposits}
             />
           </div>
         </div>

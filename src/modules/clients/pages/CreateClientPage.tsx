@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { ArrowLeft, ArrowRight, Check } from "lucide-react"
 import { useNavigate } from "react-router-dom"
+import { routes } from "@/shared/config/routes"
 import { StepPersonalInfo } from "../components/CreateClientSteps/StepPersonalInfo"
 import { StepIdentification } from "../components/CreateClientSteps/StepIdentification"
 import { StepContact } from "../components/CreateClientSteps/StepContact"
@@ -104,7 +105,7 @@ export default function CreateClientPage() {
   const handleSubmit = () => {
     // TODO: Submit form data to API
     console.log("Form submitted:", formData)
-    navigate("/clients")
+    navigate(routes.clients.root)
   }
 
   const renderStep = () => {
@@ -140,7 +141,7 @@ export default function CreateClientPage() {
       >
         <div className="mx-auto max-w-5xl px-6 py-4">
           <button
-            onClick={() => navigate("/clients")}
+            onClick={() => navigate(routes.clients.root)}
             className={`flex items-center gap-2 text-sm font-medium transition-colors ${textSecondary} hover:text-gray-900 dark:hover:text-white`}
           >
             <ArrowLeft size={16} />
